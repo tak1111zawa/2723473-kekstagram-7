@@ -109,17 +109,23 @@ function renderCommentList() {
   const comments = state.currentPhoto.comments;
   const visibleComments = Math.min(state.commentsVisible, comments.length);
 
-  commentsList.innerHTML = '';
+  commentsList.replaceChildren();
 
   comments.slice(0, visibleComments).forEach((comment) => {
     const item = document.createElement('li');
+    const avatar = document.createElement('img');
+    const text = document.createElement('p');
+
     item.className = 'social__comment';
+    avatar.className = 'social__picture';
+    avatar.src = comment.avatar;
+    avatar.alt = 'Аватар комментатора фотографии';
+    avatar.width = 35;
+    avatar.height = 35;
+    text.className = 'social__text';
+    text.textContent = comment.message;
 
-    item.innerHTML = `
-      <img class="social__picture" src="${comment.avatar}" alt="Аватар комментатора фотографии" width="35" height="35">
-      <p class="social__text">${comment.message}</p>
-    `;
-
+    item.append(avatar, text);
     commentsList.append(item);
   });
 
